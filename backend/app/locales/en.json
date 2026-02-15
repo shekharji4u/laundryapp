@@ -1,0 +1,16 @@
+{
+    "welcome": "Welcome to the Laundry App",
+    "order_created": "Order created successfully",
+    "order_updated": "Order updated successfully",
+    "order_deleted": "Order deleted successfully",
+    "user_not_found": "User not found",
+    "order_not_found": "Order not found",
+    "unauthorized": "Unauthorized access",
+    "internal_server_error": "Internal server error occurred",
+    "validation_error": "Validation error",
+    "credentials_validation_failed": "Could not validate credentials",
+    "inactive_user": "Inactive user",
+    "insufficient_privileges": "The user doesn't have enough privileges",
+    "username_exists": "The user with this username already exists in the system",
+    "not_enough_permissions": "Not enough permissions"
+}

@@ -1,0 +1,16 @@
+{
+    "welcome": "लॉन्ड्री ऐप में आपका स्वागत है",
+    "order_created": "ऑर्डर सफलतापूर्वक बनाया गया",
+    "order_updated": "ऑर्डर सफलतापूर्वक अपडेट किया गया",
+    "order_deleted": "ऑर्डर सफलतापूर्वक हटा दिया गया",
+    "user_not_found": "उपयोगकर्ता नहीं मिला",
+    "order_not_found": "ऑर्डर नहीं मिला",
+    "unauthorized": "अनाधिकृत पहुंच",
+    "internal_server_error": "आंतरिक सर्वर त्रुटि हुई",
+    "validation_error": "सत्यापन त्रुटि",
+    "credentials_validation_failed": "क्रेडेंशियल्स सत्यापित नहीं कर सका",
+    "inactive_user": "निष्क्रिय उपयोगकर्ता",
+    "insufficient_privileges": "उपयोगकर्ता के पास पर्याप्त विशेषाधिकार नहीं हैं",
+    "username_exists": "इस उपयोगकर्ता नाम वाला उपयोगकर्ता सिस्टम में पहले से मौजूद है",
+    "not_enough_permissions": "पर्याप्त अनुमति नहीं है"
+}

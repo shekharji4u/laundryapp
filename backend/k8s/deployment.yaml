@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: laundry-backend-deployment
+  labels:
+    app: laundry-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: laundry-backend
+  template:
+    metadata:
+      labels:
+        app: laundry-backend
+    spec:
+      containers:
+      - name: laundry-backend
+        image: laundry-backend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_URL
+          value: "postgresql://postgres:postgres@postgres-service:5432/laundry_db"
+        - name: SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: backend-secret
+              key: secret-key
+        resources:
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
