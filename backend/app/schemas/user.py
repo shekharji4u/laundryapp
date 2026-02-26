@@ -31,3 +31,11 @@ class User(UserInDBBase):
 # Additional properties stored in DB
 class UserInDB(UserInDBBase):
     hashed_password: str
+
+# OTP Schemas
+class OTPRequest(BaseModel):
+    phone_number: str
+
+class OTPLogin(BaseModel):
+    phone_number: str
+    otp_code: str

@@ -12,10 +12,21 @@ from app.core.exceptions import (
     validation_exception_handler,
     generic_exception_handler
 )
+import redis.asyncio as redis
+from fastapi_limiter import FastAPILimiter
+from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    redis_instance = redis.from_url(settings.REDIS_URL, encoding="utf8", decode_responses=True)
+    await FastAPILimiter.init(redis_instance)
+    yield
+    await redis_instance.close()
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
-    openapi_url=f"{settings.API_V1_STR}/openapi.json"
+    openapi_url=f"{settings.API_V1_STR}/openapi.json",
+    lifespan=lifespan
 )
 
 # Set all CORS enabled origins

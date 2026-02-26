@@ -8,7 +8,7 @@ from app.core import security
 from app.core.config import settings
 from app.services.auth_service import auth_service
 from app.schemas.token import Token
-from app.schemas.user import User as UserSchema
+from app.schemas.user import User as UserSchema, OTPRequest, OTPLogin
 
 class AuthController:
     def __init__(self, db: Session = Depends(get_db)):
@@ -58,3 +58,33 @@ class AuthController:
                 detail="Invalid token or user not found",
             )
         return {"msg": "Password updated successfully"}
+
+    def request_otp(self, otp_request: OTPRequest) -> Any:
+        otp_code = auth_service.generate_otp(db=self.db, phone_number=otp_request.phone_number)
+        if not otp_code:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="User with this phone number not found."
+            )
+        return {"msg": "OTP generated successfully. In production, this would be sent via SMS.", "otp": otp_code}
+
+    def login_with_otp(self, otp_login: OTPLogin) -> Any:
+        user = auth_service.verify_otp(db=self.db, phone_number=otp_login.phone_number, otp_code=otp_login.otp_code)
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid or expired OTP"
+            )
+        if not auth_service.user_is_active(user):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Inactive user"
+            )
+
+        access_token_expires = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+        return {
+            "access_token": security.create_access_token(
+                user.id, expires_delta=access_token_expires
+            ),
+            "token_type": "bearer",
+        }

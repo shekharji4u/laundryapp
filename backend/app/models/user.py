@@ -12,6 +12,8 @@ class User(Base):
     phone_number = Column(String, unique=True, index=True, nullable=True)
     is_active = Column(Boolean, default=True)
     is_superuser = Column(Boolean, default=False)
+    otp_code = Column(String, nullable=True)
+    otp_expire_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     orders = relationship("Order", back_populates="owner")

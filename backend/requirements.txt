@@ -13,3 +13,6 @@ httpx
 psycopg2-binary
 flake8
 black
+fastapi-limiter 
+redis 
+python-decouple
